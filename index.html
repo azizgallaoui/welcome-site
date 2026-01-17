@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome Site</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #f1f8ff);
+    padding: 20px;
+}
+
+.box {
+    max-width: 420px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s ease-in;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.submit {
+    background: #28a745;
+    color: white;
+}
+
+.back {
+    background: #6c757d;
+    color: white;
+    margin-top: 10px;
+}
+
+a {
+    display: block;
+    margin-top: 15px;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.fb {
+    background: #4267B2;
+}
+
+#welcome {
+    display: none;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="form">
+    <h2>Tell Us About You</h2>
+
+    <input id="name" placeholder="Your Name">
+    <input id="age" type="number" placeholder="Your Age">
+    <input id="country" placeholder="Where are you from">
+    <input id="instagram" placeholder="Instagram username">
+    <input id="facebook" placeholder="Facebook username">
+
+    <button class="submit" onclick="submitForm()">Submit</button>
+</div>
+
+<div class="box" id="welcome">
+    <h2>Welcome 🎉</h2>
+    <p id="text"></p>
+
+    <a id="insta" target="_blank">Visit Instagram</a>
+    <a id="fb" class="fb" target="_blank">Visit Facebook</a>
+
+    <button class="back" onclick="goBack()">Go Back</button>
+</div>
+
+<script>
+function submitForm() {
+    let name = document.getElementById("name").value.trim();
+    let age = document.getElementById("age").value.trim();
+    let country = document.getElementById("country").value.trim();
+    let instagram = document.getElementById("instagram").value.trim();
+    let facebook = document.getElementById("facebook").value.trim();
+
+    if (!name || !age || !country) {
+        alert("Please fill in your name, age, and country.");
+        return;
+    }
+
+    document.getElementById("form").style.display = "none";
+    document.getElementById("welcome").style.display = "block";
+
+    document.getElementById("text").innerHTML =
+        `Hello <strong>${name}</strong> 👋<br><br>
+        We are truly happy to welcome you to our website.  
+        It’s great to have someone from <strong>${country}</strong> with us!  
+        At ${age} years old, you’re at a perfect time to explore, connect, and grow.  
+        Feel free to visit your social media accounts below and stay connected with the world.`;
+
+    document.getElementById("insta").href = instagram
+        ? "https://instagram.com/" + instagram
+        : "#";
+
+    document.getElementById("fb").href = facebook
+        ? "https://facebook.com/" + facebook
+        : "#";
+}
+
+function goBack() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("form").style.display = "block";
+}
+</script>
+
+</body>
+</html>
